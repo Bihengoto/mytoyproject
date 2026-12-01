@@ -227,4 +227,56 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+
+  Widget _buildStatsCards() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Overview',
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 12,),
+        Row(
+          children: [
+            Expanded(
+              child: _buildStatCard(
+                title: 'Pending',
+                icon: Icons.pending,
+                count: _pendingCount.toString(),
+                color: Colors.orange
+              )
+            ),
+            const SizedBox(width: 12,),
+            Expanded(child: _buildStatCard(
+                title: 'Completed',
+                icon: Icons.check_circle,
+                count: _completedCount.toString(),
+                color: Colors.green
+            ))
+          ],
+        ),
+        const SizedBox(height: 12,),
+        Row(
+          children: [
+            Expanded(
+              child: _buildStatCard(
+                title: 'Todays',
+                icon: Icons.today,
+                count: _todaysAppointments.length.toString(),
+                color: Colors.blue
+              )
+            ),
+            const SizedBox(width: 12,),
+            Expanded(child: _buildStatCard(
+                title: 'Upcoming',
+                icon: Icons.schedule,
+                count: _upcomingAppointments.length.toString(),
+                color: Colors.purple
+            ))
+          ],
+        )
+      ],
+    );
+  }
 }
